@@ -4,7 +4,7 @@ import { AiOutlinePlus, AiOutlineMinus } from 'react-icons/ai';
 
 import { useStateContext } from '../contexts/ContextProvider';
 import { cartData } from '../data/dummy';
-import { Button } from '.';
+import Button from './Button';
 
 const Cart = () => {
   const { currentColor } = useStateContext();
@@ -44,7 +44,7 @@ const Cart = () => {
           </div>
         ))}
         <div className="mt-3 mb-3">
-          
+
           <div className="flex justify-between items-center mt-3">
             <p className="text-gray-500 dark:text-gray-200">Total</p>
             <p className="font-semibold">$890</p>
