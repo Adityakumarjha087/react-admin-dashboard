@@ -18,7 +18,7 @@ const Bar = () => {
           primaryYAxis={barPrimaryYAxis}
           chartArea={{ border: { width: 0 } }}
           tooltip={{ enable: true }}
-          background={currentMode === 'Dark' ? '#33373E' : '#fff'}
+          background={currentMode === 'Dark' ? '#0a0a0a' : 'transparent'}
           legendSettings={{ background: 'white' }}
         >
           <Inject services={[ColumnSeries, Legend, Tooltip, Category, DataLabel]} />

@@ -11,7 +11,7 @@ const Doughnut = ({ id, data, legendVisiblity, height }) => {
       id={id}
       legendSettings={{ visible: legendVisiblity, background: 'white' }}
       height={height}
-      background={currentMode === 'Dark' ? '#33373E' : '#fff'}
+      background={currentMode === 'Dark' ? '#0a0a0a' : 'transparent'}
       tooltip={{ enable: true }}
     >
       <Inject services={[AccumulationLegend, PieSeries, AccumulationDataLabel, AccumulationTooltip]} />

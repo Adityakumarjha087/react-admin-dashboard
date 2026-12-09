@@ -1,6 +1,6 @@
 import React, { useEffect } from 'react';
 import { AiOutlineMenu } from 'react-icons/ai';
-import { FiShoppingCart } from 'react-icons/fi';
+import { FiMoon, FiShoppingCart, FiSun } from 'react-icons/fi';
 import { BsChatLeft } from 'react-icons/bs';
 import { RiNotification3Line } from 'react-icons/ri';
 import { MdKeyboardArrowDown } from 'react-icons/md';
@@ -38,7 +38,7 @@ const NavButton = ({ title, customFunc, icon, color, dotColor, count }) => (
 );
 
 const Navbar = () => {
-  const { currentColor, activeMenu, setActiveMenu, handleClick, isClicked, setScreenSize, screenSize } = useStateContext();
+  const { currentColor, currentMode, toggleMode, activeMenu, setActiveMenu, handleClick, isClicked, setScreenSize, screenSize } = useStateContext();
   const cartItemsCount = 3; // Example count
 
   useEffect(() => {
@@ -59,7 +59,7 @@ const Navbar = () => {
   const handleActiveMenu = () => setActiveMenu(!activeMenu);
 
   return (
-    <div className={`flex justify-between p-2 md:ml-6 md:mr-6 relative sticky top-0 z-50 bg-white dark:bg-gray-900 transition-all duration-300 ${window.scrollY > 10 ? 'shadow-sm' : ''}`}>
+    <div className={`flex justify-between p-2 md:ml-6 md:mr-6 relative sticky top-0 z-50 bg-white dark:bg-black app-navbar transition-all duration-300 ${window.scrollY > 10 ? 'shadow-sm' : ''}`}>
       <NavButton
         title="Menu"
         customFunc={handleActiveMenu}
@@ -68,6 +68,15 @@ const Navbar = () => {
       />
 
       <div className="flex items-center gap-1 md:gap-2">
+        <button
+          type="button"
+          onClick={toggleMode}
+          aria-label={currentMode === 'Dark' ? 'Switch to light theme' : 'Switch to dark theme'}
+          title={currentMode === 'Dark' ? 'Switch to light theme' : 'Switch to dark theme'}
+          className="theme-toggle text-xl rounded-full p-3"
+        >
+          {currentMode === 'Dark' ? <FiSun /> : <FiMoon />}
+        </button>
         <NavButton
           title="Cart"
           customFunc={() => handleClick('cart')}
