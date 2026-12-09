@@ -349,3 +349,8 @@ html:not(.dark) .rounded-3xl.bg-white:hover {
     transform: none;
   }
 }
+
+/* The hero card's white background image hides white text in dark mode */
+.dark .bg-hero-pattern {
+  background-image: none;
+}
