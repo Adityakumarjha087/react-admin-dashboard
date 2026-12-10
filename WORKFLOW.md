@@ -25,7 +25,7 @@ flowchart LR
 | Path | Responsibility |
 | --- | --- |
 | `public/index.html` | HTML shell; inline script applies the saved theme (or the OS preference) to `<html>` before first paint so there is no flash of the wrong theme |
-| `src/contexts/ContextProvider.js` | Global state via React context: `currentMode` (Light/Dark), `currentColor` (accent), sidebar state, screen size, which navbar popup is open. Keeps the `dark` class on `<html>` in sync and persists choices to `localStorage` |
+| `src/contexts/ContextProvider.js` | Global state via React context: `currentMode` (Light/Dark), `currentColor` (accent; white in dark mode), `themeColor` (chosen colour), sidebar state, screen size, which navbar popup is open. Keeps the `dark` class on `<html>` in sync and persists choices to `localStorage` |
 | `src/App.js` | Router and page layout (sidebar, navbar, content, footer, floating settings button) |
 | `src/components/Navbar.jsx` | Menu button, dark/light toggle (sun/moon), cart / chat / notification / profile popups |
 | `src/components/Sidebar.jsx` | Navigation links generated from `links` in `dummy.js` |
@@ -51,9 +51,19 @@ kanban or calendar only live in memory and are lost on reload.
 
 - Toggle in the navbar (or the Light/Dark radio in the settings drawer); stored in `localStorage.themeMode`.
 - First visit follows `prefers-color-scheme`.
-- Dark: black background, `#0a0a0a`/`#111` surfaces, white text, `#262626` borders.
-- Light: white and green, glassy cards with layered shadows that lift and tilt slightly on hover, slowly drifting
-  green glow in the background. Animations are disabled for `prefers-reduced-motion`.
+- Dark: strictly black and white. Black background, `#0a0a0a`/`#111` surfaces, white text, grey secondary text,
+  `#404040` borders. The accent turns white (with black text on it) and the chosen theme colour only applies to the
+  light theme. Charts use shades of white/grey (`src/components/Charts/chartTheme.js`), and Syncfusion grids,
+  scheduler, kanban, editor and popups get black-and-white overrides at the end of `src/App.css`.
+- Light: white and green, translucent cards with layered shadows that lift and tilt slightly on hover over a static
+  green glow. Transitions and hover lifts are disabled for `prefers-reduced-motion`.
+
+## Performance notes
+
+- Pages are lazy-loaded per route (`React.lazy` in `src/App.js`), so the first load only parses the shell and the
+  current page's Syncfusion modules.
+- Avoid `filter: blur()` / `backdrop-filter` on large or many elements and infinite animations: they were the cause
+  of the earlier scroll jank.
 
 ## Local setup
 
