@@ -1,17 +1,18 @@
 import React from 'react';
 import { AccumulationChartComponent, AccumulationSeriesCollectionDirective, AccumulationSeriesDirective, AccumulationLegend, PieSeries, AccumulationDataLabel, Inject, AccumulationTooltip } from '@syncfusion/ej2-react-charts';
 
-import { useStateContext } from '../../contexts/ContextProvider';
+import { useChartTheme, MONO_SLICES } from './chartTheme';
 
 const Doughnut = ({ id, data, legendVisiblity, height }) => {
-  const { currentMode } = useStateContext();
+  const { isDark, key, chart } = useChartTheme();
 
   return (
     <AccumulationChartComponent
+      key={key}
       id={id}
-      legendSettings={{ visible: legendVisiblity, background: 'white' }}
+      {...chart} // eslint-disable-line react/jsx-props-no-spreading
+      legendSettings={{ ...chart.legendSettings, visible: legendVisiblity }}
       height={height}
-      background={currentMode === 'Dark' ? '#0a0a0a' : 'transparent'}
       tooltip={{ enable: true }}
     >
       <Inject services={[AccumulationLegend, PieSeries, AccumulationDataLabel, AccumulationTooltip]} />
@@ -28,13 +29,14 @@ const Doughnut = ({ id, data, legendVisiblity, height }) => {
           explode
           explodeOffset="10%"
           explodeIndex={2}
+          {...(isDark ? { palettes: MONO_SLICES, border: { width: 2, color: '#000000' } } : {})} // eslint-disable-line react/jsx-props-no-spreading
           dataLabel={{
             visible: true,
             name: 'text',
             position: 'Inside',
             font: {
               fontWeight: '600',
-              color: '#fff',
+              color: isDark ? '#000' : '#fff',
             },
           }}
         />
