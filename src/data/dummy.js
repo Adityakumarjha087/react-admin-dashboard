@@ -36,7 +36,7 @@ export const gridOrderStatus = (props) => (
   <button
     type="button"
     style={{ background: props.StatusBg }}
-    className="text-white py-1 px-2 capitalize rounded-2xl text-md"
+    className="mono-pill text-white py-1 px-2 capitalize rounded-2xl text-md"
   >
     {props.Status}
   </button>
@@ -134,8 +134,8 @@ const customerGridImage = (props) => (
 );
 
 const customerGridStatus = (props) => (
-  <div className="flex gap-2 justify-center items-center text-gray-700 capitalize">
-    <p style={{ background: props.StatusBg }} className="rounded-full h-3 w-3" />
+  <div className="flex gap-2 justify-center items-center text-gray-700 dark:text-white capitalize">
+    <p style={{ background: props.StatusBg }} className="mono-dot rounded-full h-3 w-3" />
     <p>{props.Status}</p>
   </div>
 );

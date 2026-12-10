@@ -25,8 +25,9 @@ body {
 }
 
 .dark .sidebar {
-  background: rgba(10, 10, 10, 0.92) !important;
-  border-right: 1px solid #262626;
+  background: #000000 !important;
+  border-right: 1px solid #404040;
+  box-shadow: none;
 }
 
 /* Navbar - Sticky with subtle shadow */
@@ -188,10 +189,8 @@ body {
   --surface-2: #111111;
   --text: #ffffff;
   --text-muted: #a3a3a3;
-  --border: #262626;
-  --primary: #10b981;
-  --accent-cyan: #22d3ee;
-  --accent-violet: #a78bfa;
+  --border: #404040;
+  --primary: #ffffff;
 }
 
 html,
@@ -236,11 +235,11 @@ body {
 }
 
 .dark .theme-toggle {
-  color: #facc15;
+  color: #ffffff;
 }
 
 .dark .theme-toggle:hover {
-  box-shadow: 0 0 0 1px #10b981, 0 6px 20px -8px rgba(16, 185, 129, 0.6);
+  box-shadow: 0 0 0 1px #ffffff;
 }
 
 /* Light theme: soft green glows behind glassy, lifted cards.
@@ -341,4 +340,501 @@ html:not(.dark) .rounded-3xl.bg-white:hover {
 /* The hero card's white background image hides white text in dark mode */
 .dark .bg-hero-pattern {
   background-image: none;
+}
+
+/* ------------------------------------------------------------------
+   Dark theme: strictly black and white.
+   Black backgrounds (#000, raised surfaces #0a0a0a / #111), white text,
+   grey secondary text, white / grey lines. Light theme is untouched:
+   every rule below is scoped to .dark.
+   ------------------------------------------------------------------ */
+.dark ::-webkit-scrollbar-thumb {
+  background-color: #404040;
+}
+
+.dark ::-webkit-scrollbar-thumb:hover {
+  background-color: #a3a3a3;
+}
+
+.dark ::selection {
+  background: #ffffff;
+  color: #000000;
+}
+
+.dark .navbar,
+.dark .app-navbar {
+  box-shadow: none;
+  border-bottom: 1px solid #262626;
+}
+
+.dark .hover\:bg-light-gray:hover {
+  background-color: #1a1a1a;
+}
+
+.dark .bg-light-gray {
+  background-color: #111111;
+}
+
+.dark .text-gray-600,
+.dark .text-gray-700 {
+  color: #d4d4d4;
+}
+
+/* Coloured figures (+23%, -$560 ...) become white / grey */
+.dark .text-green-400,
+.dark .text-green-600 {
+  color: #ffffff;
+}
+
+.dark .text-red-600 {
+  color: #a3a3a3;
+}
+
+/* Coloured icon chips (stats, transactions, profile menu) */
+.dark .stat-icon {
+  color: #ffffff !important;
+  background: #111111 !important;
+  border: 1px solid #404040;
+}
+
+/* Coloured badges, tags and status pills */
+.dark .mono-pill {
+  color: #000000 !important;
+  background: #ffffff !important;
+}
+
+.dark .mono-dot {
+  background: #ffffff !important;
+}
+
+.dark img.border-transparent {
+  border-color: #ffffff;
+}
+
+/* ---------- Syncfusion components in dark mode ---------- */
+.dark .e-grid,
+.dark .e-grid .e-gridheader,
+.dark .e-grid .e-headercell,
+.dark .e-grid .e-detailheadercell,
+.dark .e-grid .e-headercontent,
+.dark .e-grid .e-gridcontent,
+.dark .e-grid .e-content,
+.dark .e-grid .e-table,
+.dark .e-grid .e-row,
+.dark .e-grid .e-rowcell,
+.dark .e-grid .e-emptyrow td,
+.dark .e-grid .e-columnheader,
+.dark .e-grid .e-filterbarcell,
+.dark .e-grid .e-gridpager,
+.dark .e-grid .e-toolbar,
+.dark .e-grid .e-toolbar .e-toolbar-items,
+.dark .e-grid .e-toolbar .e-tbar-btn,
+.dark .e-grid .e-groupdroparea,
+.dark .e-grid .e-editedrow,
+.dark .e-grid .e-inline-edit,
+.dark .e-grid .e-rowcell.e-selectionbackground,
+.dark .e-pager,
+.dark .e-pager .e-pagercontainer,
+.dark .e-pager .e-numericitem,
+.dark .e-pager div.e-icons,
+.dark .e-pager .e-pagerdropdown,
+.dark .e-pager .e-pagerconstant {
+  background-color: #000000 !important;
+  color: #ffffff !important;
+  border-color: #404040 !important;
+}
+
+.dark .e-grid {
+  border-color: #404040 !important;
+}
+
+.dark .e-grid .e-headercell .e-headertext,
+.dark .e-grid .e-sortnumber,
+.dark .e-grid .e-icons,
+.dark .e-grid .e-checkbox-wrapper .e-label,
+.dark .e-pager .e-icons,
+.dark .e-pager .e-pagecountmsg,
+.dark .e-pager .e-parentmsgbar,
+.dark .e-toolbar .e-tbar-btn .e-tbar-btn-text,
+.dark .e-toolbar .e-tbar-btn .e-icons {
+  color: #ffffff !important;
+}
+
+.dark .e-grid .e-row:hover .e-rowcell,
+.dark .e-grid .e-rowcell.e-selectionbackground,
+.dark .e-grid .e-active {
+  background-color: #1a1a1a !important;
+}
+
+.dark .e-pager .e-currentitem,
+.dark .e-pager .e-currentitem:hover {
+  background-color: #ffffff !important;
+  color: #000000 !important;
+}
+
+.dark .e-checkbox-wrapper .e-frame,
+.dark .e-css.e-checkbox-wrapper .e-frame {
+  background-color: #000000;
+  border-color: #a3a3a3;
+}
+
+.dark .e-checkbox-wrapper .e-frame.e-check,
+.dark .e-css.e-checkbox-wrapper .e-frame.e-check {
+  background-color: #ffffff;
+  border-color: #ffffff;
+  color: #000000;
+}
+
+/* Scheduler */
+.dark .e-schedule,
+.dark .e-schedule .e-schedule-toolbar,
+.dark .e-schedule .e-schedule-toolbar .e-toolbar-items,
+.dark .e-schedule .e-schedule-toolbar .e-tbar-btn,
+.dark .e-schedule .e-table-container,
+.dark .e-schedule .e-date-header-container,
+.dark .e-schedule .e-header-cells,
+.dark .e-schedule .e-work-cells,
+.dark .e-schedule .e-time-cells-wrap,
+.dark .e-schedule .e-time-cells-wrap table td,
+.dark .e-schedule .e-time-slots,
+.dark .e-schedule .e-all-day-cells,
+.dark .e-schedule .e-all-day-row,
+.dark .e-schedule .e-left-indent,
+.dark .e-schedule .e-left-indent-wrap,
+.dark .e-schedule .e-left-indent-wrap table td,
+.dark .e-schedule .e-date-header-wrap,
+.dark .e-schedule .e-date-header-wrap table tbody td,
+.dark .e-schedule .e-content-wrap,
+.dark .e-schedule .e-month-view .e-work-cells,
+.dark .e-schedule .e-agenda-view .e-content-wrap,
+.dark .e-schedule .e-agenda-view .e-appointment,
+.dark .e-schedule .e-agenda-view .e-day-date-header,
+.dark .e-schedule .e-agenda-view .e-agenda-cells {
+  background-color: #000000 !important;
+  color: #ffffff !important;
+  border-color: #333333 !important;
+}
+
+.dark .e-schedule .e-work-cells.e-work-hours,
+.dark .e-schedule .e-month-view .e-work-cells.e-work-days {
+  background-color: #0a0a0a !important;
+}
+
+.dark .e-schedule .e-work-cells:hover,
+.dark .e-schedule .e-selected-cell {
+  background-color: #1a1a1a !important;
+}
+
+.dark .e-schedule,
+.dark .e-schedule .e-schedule-toolbar,
+.dark .e-schedule .e-date-header-wrap,
+.dark .e-schedule .e-content-wrap table td,
+.dark .e-schedule .e-time-cells-wrap table td {
+  border-color: #333333 !important;
+}
+
+.dark .e-schedule .e-schedule-toolbar .e-tbar-btn .e-tbar-btn-text,
+.dark .e-schedule .e-schedule-toolbar .e-icons,
+.dark .e-schedule .e-header-cells .e-header-day,
+.dark .e-schedule .e-header-cells .e-header-date,
+.dark .e-schedule .e-time-slots span,
+.dark .e-schedule .e-month-view .e-date-header,
+.dark .e-schedule .e-agenda-view .e-m-date,
+.dark .e-schedule .e-agenda-view .e-m-day {
+  color: #ffffff !important;
+}
+
+.dark .e-schedule .e-schedule-toolbar .e-active-view .e-tbar-btn-text,
+.dark .e-schedule .e-schedule-toolbar .e-active-view .e-icons {
+  color: #ffffff !important;
+  font-weight: 700;
+  text-decoration: underline;
+  text-underline-offset: 4px;
+}
+
+.dark .e-schedule .e-current-day,
+.dark .e-schedule .e-header-cells.e-current-day .e-header-day,
+.dark .e-schedule .e-header-cells.e-current-day .e-header-date {
+  color: #ffffff !important;
+  font-weight: 700;
+}
+
+.dark .e-schedule .e-current-time,
+.dark .e-schedule .e-current-timeline {
+  color: #ffffff !important;
+  border-color: #ffffff !important;
+}
+
+.dark .e-schedule .e-appointment,
+.dark .e-schedule .e-more-indicator {
+  background-color: #1a1a1a !important;
+  color: #ffffff !important;
+  border: 1px solid #a3a3a3 !important;
+}
+
+.dark .e-schedule .e-appointment.e-appointment-border,
+.dark .e-schedule .e-appointment:focus {
+  border-color: #ffffff !important;
+  box-shadow: none;
+}
+
+.dark .e-schedule .e-appointment .e-subject,
+.dark .e-schedule .e-appointment .e-time,
+.dark .e-schedule .e-appointment .e-location,
+.dark .e-schedule .e-appointment .e-icons {
+  color: #ffffff !important;
+}
+
+/* Kanban */
+.dark .e-kanban,
+.dark .e-kanban .e-kanban-header,
+.dark .e-kanban .e-kanban-header .e-header-cells,
+.dark .e-kanban .e-kanban-content,
+.dark .e-kanban .e-kanban-content .e-content-row .e-content-cells,
+.dark .e-kanban .e-kanban-content .e-content-row .e-content-cells.e-collapsed,
+.dark .e-kanban .e-kanban-content .e-content-row .e-content-cells .e-limits,
+.dark .e-kanban .e-kanban-header .e-header-cells.e-collapsed {
+  background-color: #000000 !important;
+  color: #ffffff !important;
+  border-color: #333333 !important;
+}
+
+.dark .e-kanban .e-kanban-content .e-content-row .e-content-cells .e-card-wrapper .e-card {
+  background-color: #111111 !important;
+  color: #ffffff !important;
+  border: 1px solid #404040 !important;
+  box-shadow: none !important;
+}
+
+.dark .e-kanban .e-kanban-content .e-content-row .e-content-cells .e-card-wrapper .e-card:hover,
+.dark .e-kanban .e-kanban-content .e-content-row .e-content-cells .e-card-wrapper .e-card.e-selection {
+  border-color: #ffffff !important;
+  background-color: #1a1a1a !important;
+}
+
+.dark .e-kanban .e-card .e-card-header-title,
+.dark .e-kanban .e-card .e-card-content,
+.dark .e-kanban .e-header-text,
+.dark .e-kanban .e-item-count,
+.dark .e-kanban .e-collapse-header-text,
+.dark .e-kanban .e-icons {
+  color: #ffffff !important;
+}
+
+/* Rich text editor */
+.dark .e-richtexteditor,
+.dark .e-richtexteditor .e-rte-content,
+.dark .e-richtexteditor .e-rte-content .e-content,
+.dark .e-richtexteditor .e-toolbar,
+.dark .e-richtexteditor .e-toolbar-wrapper,
+.dark .e-richtexteditor .e-toolbar .e-toolbar-items,
+.dark .e-richtexteditor .e-toolbar .e-tbar-btn,
+.dark .e-richtexteditor .e-toolbar .e-toolbar-item .e-tbar-btn,
+.dark .e-richtexteditor .e-toolbar .e-hor-nav,
+.dark .e-richtexteditor .e-toolbar-extended,
+.dark .e-richtexteditor .e-rte-character-count,
+.dark .e-richtexteditor .e-dropdown-btn,
+.dark .e-rte-quick-popup,
+.dark .e-rte-quick-popup .e-toolbar,
+.dark .e-rte-quick-popup .e-toolbar .e-toolbar-items,
+.dark .e-rte-quick-popup .e-toolbar .e-tbar-btn {
+  background-color: #000000 !important;
+  color: #ffffff !important;
+  border-color: #404040 !important;
+}
+
+.dark .e-richtexteditor .e-toolbar .e-icons,
+.dark .e-richtexteditor .e-toolbar .e-tbar-btn-text,
+.dark .e-richtexteditor .e-rte-dropdown-btn-text,
+.dark .e-richtexteditor .e-caret,
+.dark .e-rte-quick-popup .e-icons {
+  color: #ffffff !important;
+}
+
+.dark .e-richtexteditor .e-toolbar .e-tbar-btn:hover,
+.dark .e-richtexteditor .e-toolbar .e-toolbar-item.e-active .e-tbar-btn {
+  background-color: #262626 !important;
+}
+
+.dark .e-richtexteditor .e-rte-content .e-content a {
+  color: #ffffff;
+  text-decoration: underline;
+}
+
+/* Inputs, dropdowns, date picker, colour picker frame */
+.dark .e-input-group:not(.e-float-icon-left),
+.dark .e-input-group.e-control-wrapper:not(.e-float-icon-left),
+.dark .e-input-group,
+.dark .e-input-group.e-control-wrapper,
+.dark .e-input-group input.e-input,
+.dark .e-input-group.e-control-wrapper input.e-input,
+.dark .e-input-group .e-input-group-icon,
+.dark .e-input-group.e-control-wrapper .e-input-group-icon,
+.dark input.e-input,
+.dark .e-ddl.e-input-group.e-control-wrapper .e-input {
+  background: #000000 !important;
+  color: #ffffff !important;
+  border-color: #404040 !important;
+  box-shadow: none;
+}
+
+.dark .e-input-group:hover {
+  box-shadow: 0 0 0 1px #a3a3a3;
+}
+
+.dark .e-float-input.e-control-wrapper label.e-float-text,
+.dark .e-float-input.e-control-wrapper:not(.e-input-focus) label.e-label-top.e-float-text,
+.dark .e-float-input.e-control-wrapper.e-input-focus label.e-float-text {
+  color: #a3a3a3 !important;
+}
+
+.dark .e-input-group.e-control-wrapper:not(.e-float-icon-left):not(.e-float-input)::before,
+.dark .e-input-group.e-control-wrapper:not(.e-float-icon-left):not(.e-float-input)::after,
+.dark .e-float-input.e-control-wrapper:not(.e-input-group)::before,
+.dark .e-float-input.e-control-wrapper:not(.e-input-group)::after,
+.dark .e-input-group.e-control-wrapper.e-float-input::before,
+.dark .e-input-group.e-control-wrapper.e-float-input::after {
+  background: #ffffff !important;
+}
+
+.dark .e-popup,
+.dark .e-ddl.e-popup,
+.dark .e-dropdownbase .e-list-item,
+.dark .e-dropdownbase .e-list-parent,
+.dark .e-datepicker.e-popup-wrapper,
+.dark .e-calendar,
+.dark .e-calendar .e-header,
+.dark .e-calendar .e-content td,
+.dark .e-calendar .e-content td span.e-day,
+.dark .e-calendar .e-footer-container,
+.dark .e-contextmenu-wrapper ul,
+.dark .e-contextmenu-wrapper ul .e-menu-item,
+.dark .e-dialog,
+.dark .e-dialog .e-dlg-header-content,
+.dark .e-dialog .e-dlg-content,
+.dark .e-dialog .e-footer-content,
+.dark .e-quick-popup-wrapper,
+.dark .e-quick-popup-wrapper .e-event-popup .e-popup-header,
+.dark .e-quick-popup-wrapper .e-cell-popup .e-popup-header,
+.dark .e-quick-popup-wrapper .e-popup-content,
+.dark .e-quick-popup-wrapper .e-popup-footer,
+.dark .e-colorpicker-wrapper .e-container,
+.dark .e-colorpicker-container .e-container,
+.dark .e-colorpicker-wrapper .e-container .e-input-container,
+.dark .e-dropdown-popup,
+.dark .e-dropdown-popup ul {
+  background-color: #0a0a0a !important;
+  color: #ffffff !important;
+  border-color: #404040 !important;
+}
+
+.dark .e-dropdownbase .e-list-item,
+.dark .e-calendar .e-content td span.e-day,
+.dark .e-calendar .e-header .e-title,
+.dark .e-calendar .e-header .e-icon-container span,
+.dark .e-calendar .e-content span,
+.dark .e-calendar .e-btn.e-today,
+.dark .e-contextmenu-wrapper ul .e-menu-item,
+.dark .e-contextmenu-wrapper ul .e-menu-item .e-menu-icon,
+.dark .e-dialog .e-dlg-header,
+.dark .e-dialog .e-icon-dlg-close,
+.dark .e-quick-popup-wrapper .e-subject,
+.dark .e-quick-popup-wrapper .e-popup-header .e-header-icon-wrapper .e-icons,
+.dark .e-quick-popup-wrapper .e-popup-content .e-icons,
+.dark .e-quick-popup-wrapper .e-popup-footer .e-btn,
+.dark .e-dropdown-popup ul .e-item,
+.dark .e-dropdown-popup ul .e-item .e-menu-icon {
+  color: #ffffff !important;
+}
+
+.dark .e-dropdownbase .e-list-item.e-hover,
+.dark .e-dropdownbase .e-list-item.e-item-focus,
+.dark .e-contextmenu-wrapper ul .e-menu-item.e-focused,
+.dark .e-dropdown-popup ul .e-item:hover,
+.dark .e-calendar .e-content td:hover span.e-day {
+  background-color: #1a1a1a !important;
+}
+
+.dark .e-dropdownbase .e-list-item.e-active,
+.dark .e-dropdownbase .e-list-item.e-active.e-hover,
+.dark .e-calendar .e-content td.e-selected span.e-day,
+.dark .e-calendar .e-content td.e-selected:hover span.e-day {
+  background-color: #ffffff !important;
+  color: #000000 !important;
+}
+
+.dark .e-calendar .e-content td.e-today span.e-day {
+  border-color: #ffffff !important;
+  box-shadow: none;
+}
+
+.dark .e-calendar .e-content td.e-other-month span.e-day,
+.dark .e-calendar .e-content thead th {
+  color: #737373 !important;
+}
+
+/* Buttons Syncfusion draws itself (dialogs, popups, toolbars) */
+.dark .e-btn,
+.dark .e-css.e-btn {
+  background-color: #000000;
+  color: #ffffff;
+  border-color: #404040;
+}
+
+.dark .e-btn.e-flat,
+.dark .e-css.e-btn.e-flat {
+  background-color: transparent;
+  color: #ffffff;
+}
+
+.dark .e-btn.e-primary,
+.dark .e-css.e-btn.e-primary,
+.dark .e-btn.e-flat.e-primary {
+  background-color: #ffffff !important;
+  color: #000000 !important;
+  border-color: #ffffff !important;
+}
+
+.dark .e-btn:hover,
+.dark .e-css.e-btn:hover {
+  background-color: #1a1a1a;
+}
+
+/* Tooltips */
+.dark .e-tooltip-wrap.e-popup {
+  background-color: #ffffff !important;
+  border-color: #ffffff !important;
+}
+
+.dark .e-tooltip-wrap .e-tip-content {
+  color: #000000 !important;
+}
+
+.dark .e-tooltip-wrap .e-arrow-tip-outer,
+.dark .e-tooltip-wrap .e-arrow-tip-inner {
+  color: #ffffff !important;
+  border-top-color: #ffffff !important;
+  border-bottom-color: #ffffff !important;
+}
+
+/* The preview swatch on the colour picker page */
+.dark #preview {
+  border: 1px solid #404040;
+  box-shadow: none;
+}
+
+.dark .e-colorpicker-wrapper .e-float-input input,
+.dark .e-colorpicker-container .e-float-input input,
+.dark .e-colorpicker-wrapper .e-hex {
+  color: #ffffff !important;
+}
+
+.dark .e-richtexteditor .e-toolbar .e-toolbar-item,
+.dark .e-richtexteditor .e-toolbar .e-toolbar-item.e-overlay {
+  background-color: #000000 !important;
+}
+
+.dark .e-quick-popup-wrapper .e-popup-content,
+.dark .e-quick-popup-wrapper .e-popup-content * {
+  color: #ffffff !important;
 }

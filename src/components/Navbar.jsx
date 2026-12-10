@@ -22,7 +22,7 @@ const NavButton = ({ title, customFunc, icon, color, dotColor, count }) => (
       className="relative text-xl rounded-full p-3 hover:bg-light-gray transition-all hover:scale-105 active:scale-95"
     >
       {count > 0 && (
-        <span className="absolute -top-1 -right-1 bg-red-500 text-white text-xs rounded-full h-5 w-5 flex items-center justify-center">
+        <span className="absolute -top-1 -right-1 bg-red-500 text-white dark:bg-white dark:text-black text-xs rounded-full h-5 w-5 flex items-center justify-center">
           {count}
         </span>
       )}
@@ -38,7 +38,7 @@ const NavButton = ({ title, customFunc, icon, color, dotColor, count }) => (
 );
 
 const Navbar = () => {
-  const { currentColor, currentMode, toggleMode, activeMenu, setActiveMenu, handleClick, isClicked, setScreenSize, screenSize } = useStateContext();
+  const { currentColor, isDark, currentMode, toggleMode, activeMenu, setActiveMenu, handleClick, isClicked, setScreenSize, screenSize } = useStateContext();
   const cartItemsCount = 3; // Example count
 
   useEffect(() => {
@@ -99,14 +99,14 @@ const Navbar = () => {
         />
         <NavButton
           title="Chat"
-          dotColor="#03C9D7"
+          dotColor={isDark ? '#ffffff' : '#03C9D7'}
           customFunc={() => handleClick('chat')}
           color={currentColor}
           icon={<BsChatLeft />}
         />
         <NavButton
           title="Notification"
-          dotColor="rgb(254, 201, 15)"
+          dotColor={isDark ? '#a3a3a3' : 'rgb(254, 201, 15)'}
           customFunc={() => handleClick('notification')}
           color={currentColor}
           icon={<RiNotification3Line />}

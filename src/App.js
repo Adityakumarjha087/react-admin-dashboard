@@ -31,7 +31,7 @@ const Stacked = lazy(() => import('./pages/Charts/Stacked'));
 const PageFallback = () => <div className="mt-24 min-h-screen" aria-busy="true" />;
 
 const App = () => {
-  const { activeMenu, currentColor, themeSettings, setThemeSettings } = useStateContext();
+  const { activeMenu, currentColor, accentText, themeSettings, setThemeSettings } = useStateContext();
 
   return (
     <div>
@@ -45,8 +45,8 @@ const App = () => {
               <button
                 type="button"
                 onClick={() => setThemeSettings(true)}
-                style={{ background: currentColor, borderRadius: '50%' }}
-                className="text-3xl text-white p-3 hover:drop-shadow-xl hover:bg-light-gray"
+                style={{ background: currentColor, color: accentText, borderRadius: '50%' }}
+                className="text-3xl p-3 hover:drop-shadow-xl hover:bg-light-gray"
               >
                 <FiSettings />
               </button>

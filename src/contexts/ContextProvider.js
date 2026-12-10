@@ -14,7 +14,7 @@ const initialState = {
 
 export const ContextProvider = ({ children }) => {
   const [screenSize, setScreenSize] = useState(undefined);
-  const [currentColor, setCurrentColor] = useState(localStorage.getItem('colorMode') || '#16A34A');
+  const [themeColor, setCurrentColor] = useState(localStorage.getItem('colorMode') || '#16A34A');
   const [currentMode, setCurrentMode] = useState(getInitialMode);
   const [themeSettings, setThemeSettings] = useState(false);
   const [activeMenu, setActiveMenu] = useState(true);
@@ -40,11 +40,18 @@ export const ContextProvider = ({ children }) => {
     localStorage.setItem('colorMode', color);
   };
 
+  // Dark mode is strictly black and white: the accent becomes white and
+  // anything drawn on top of it becomes black. The chosen theme colour is
+  // kept (themeColor) and used again as soon as the light theme is back.
+  const isDark = currentMode === 'Dark';
+  const currentColor = isDark ? '#ffffff' : themeColor;
+  const accentText = isDark ? '#000000' : '#ffffff';
+
   const handleClick = (clicked) => setIsClicked({ ...initialState, [clicked]: true });
 
   return (
     // eslint-disable-next-line react/jsx-no-constructed-context-values
-    <StateContext.Provider value={{ currentColor, currentMode, activeMenu, screenSize, setScreenSize, handleClick, isClicked, initialState, setIsClicked, setActiveMenu, setCurrentColor, setCurrentMode, setMode, toggleMode, setColor, themeSettings, setThemeSettings }}>
+    <StateContext.Provider value={{ currentColor, themeColor, accentText, isDark, currentMode, activeMenu, screenSize, setScreenSize, handleClick, isClicked, initialState, setIsClicked, setActiveMenu, setCurrentColor, setCurrentMode, setMode, toggleMode, setColor, themeSettings, setThemeSettings }}>
       {children}
     </StateContext.Provider>
   );

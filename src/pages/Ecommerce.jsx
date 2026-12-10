@@ -16,7 +16,8 @@ const DropDown = ({ currentMode }) => (
 );
 
 const Ecommerce = () => {
-  const { currentColor, currentMode } = useStateContext();
+  const { currentColor, currentMode, accentText, isDark } = useStateContext();
+  const softFill = isDark ? '#262626' : 'rgb(242, 252, 253)';
 
   return (
     <div className="mt-24">
@@ -29,8 +30,8 @@ const Ecommerce = () => {
             </div>
             <button
               type="button"
-              style={{ backgroundColor: currentColor }}
-              className="text-2xl opacity-0.9 text-white hover:drop-shadow-xl rounded-full  p-4"
+              style={{ backgroundColor: currentColor, color: accentText }}
+              className="text-2xl opacity-0.9 hover:drop-shadow-xl rounded-full  p-4"
             >
               <BsCurrencyDollar />
             </button>
@@ -50,7 +51,7 @@ const Ecommerce = () => {
               <button
                 type="button"
                 style={{ color: item.iconColor, backgroundColor: item.iconBg }}
-                className="text-2xl opacity-0.9 rounded-full  p-4 hover:drop-shadow-xl"
+                className="stat-icon text-2xl opacity-0.9 rounded-full  p-4 hover:drop-shadow-xl"
               >
                 {item.icon}
               </button>
@@ -71,13 +72,13 @@ const Ecommerce = () => {
           <div className="flex justify-between">
             <p className="font-semibold text-xl">Revenue Updates</p>
             <div className="flex items-center gap-4">
-              <p className="flex items-center gap-2 text-gray-600 hover:drop-shadow-xl">
+              <p className="flex items-center gap-2 text-gray-600 dark:text-gray-400 hover:drop-shadow-xl">
                 <span>
                   <GoPrimitiveDot />
                 </span>
                 <span>Expense</span>
               </p>
-              <p className="flex items-center gap-2 text-green-400 hover:drop-shadow-xl">
+              <p className="flex items-center gap-2 text-green-400 dark:text-white hover:drop-shadow-xl">
                 <span>
                   <GoPrimitiveDot />
                 </span>
@@ -90,7 +91,7 @@ const Ecommerce = () => {
               <div>
                 <p>
                   <span className="text-3xl font-semibold">$93,438</span>
-                  <span className="p-1.5 hover:drop-shadow-xl cursor-pointer rounded-full text-white bg-green-400 ml-3 text-xs">
+                  <span className="mono-pill p-1.5 hover:drop-shadow-xl cursor-pointer rounded-full text-white bg-green-400 ml-3 text-xs">
                     23%
                   </span>
                 </p>
@@ -122,7 +123,7 @@ const Ecommerce = () => {
         <div>
           <div
             className="rounded-2xl w-400 max-w-[calc(100vw-1.5rem)] p-4 m-3"
-            style={{ backgroundColor: currentColor }}
+            style={isDark ? { backgroundColor: '#0a0a0a', border: '1px solid #404040' } : { backgroundColor: currentColor }}
           >
             <div className="flex justify-between items-center ">
               <p className="font-semibold text-white text-2xl">Earnings</p>
@@ -134,7 +135,7 @@ const Ecommerce = () => {
             </div>
 
             <div className="mt-4">
-              <SparkLine currentColor={currentColor} id="column-sparkLine" height="100px" type="Column" data={SparklineAreaData} width="100%" color="rgb(242, 252, 253)" />
+              <SparkLine currentColor={currentColor} id="column-sparkLine" height="100px" type="Column" data={SparklineAreaData} width="100%" color={isDark ? '#ffffff' : 'rgb(242, 252, 253)'} />
             </div>
           </div>
 
@@ -167,7 +168,7 @@ const Ecommerce = () => {
                       color: item.iconColor,
                       backgroundColor: item.iconBg,
                     }}
-                    className="text-2xl rounded-lg p-4 hover:drop-shadow-xl"
+                    className="stat-icon text-2xl rounded-lg p-4 hover:drop-shadow-xl"
                   >
                     {item.icon}
                   </button>
@@ -220,7 +221,7 @@ const Ecommerce = () => {
                   <button
                     type="button"
                     style={{ background: item.iconBg }}
-                    className="text-2xl hover:drop-shadow-xl text-white rounded-full p-3"
+                    className="stat-icon text-2xl hover:drop-shadow-xl text-white rounded-full p-3"
                   >
                     {item.icon}
                   </button>
@@ -234,7 +235,7 @@ const Ecommerce = () => {
               </div>
             ))}
             <div className="mt-4">
-              <SparkLine currentColor={currentColor} id="area-sparkLine" height="160px" type="Area" data={SparklineAreaData} width="100%" color="rgb(242, 252, 253)" />
+              <SparkLine currentColor={currentColor} id="area-sparkLine" height="160px" type="Area" data={SparklineAreaData} width="100%" color={softFill} />
             </div>
           </div>
 
@@ -246,7 +247,7 @@ const Ecommerce = () => {
               <IoIosMore />
             </button>
           </div>
-          <p className="text-xs cursor-pointer hover:drop-shadow-xl font-semibold rounded-lg w-24 bg-orange-400 py-0.5 px-2 text-gray-200 mt-10">
+          <p className="text-xs cursor-pointer hover:drop-shadow-xl font-semibold rounded-lg w-24 bg-orange-400 py-0.5 px-2 text-gray-200 mt-10 mono-pill">
             16 APR, 2021
           </p>
 
@@ -266,7 +267,7 @@ const Ecommerce = () => {
                 <p
                   key={item.name}
                   style={{ background: item.color }}
-                  className="cursor-pointer hover:drop-shadow-xl text-white py-0.5 px-3 rounded-lg text-xs"
+                  className="mono-pill cursor-pointer hover:drop-shadow-xl text-white py-0.5 px-3 rounded-lg text-xs"
                 >
                   {item.name}
                 </p>
