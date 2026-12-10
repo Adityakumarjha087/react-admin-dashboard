@@ -1,13 +1,34 @@
-import React from 'react';
+import React, { lazy, Suspense } from 'react';
 import { BrowserRouter, Routes, Route } from 'react-router-dom';
 import { FiSettings } from 'react-icons/fi';
 import { TooltipComponent } from '@syncfusion/ej2-react-popups';
 
 import { Navbar, Footer, Sidebar, ThemeSettings } from './components';
-import { Ecommerce, Orders, Calendar, Employees, Stacked, Pyramid, Customers, Kanban, Line, Area, Bar, Pie, Financial, ColorPicker, ColorMapping, Editor } from './pages';
 import './App.css';
 
 import { useStateContext } from './contexts/ContextProvider';
+
+// Each page pulls in a different, heavy Syncfusion module (grid, scheduler,
+// kanban, rich text editor, charts). Loading them per route keeps the first
+// load from parsing ~1.5 MB of JavaScript that the current page never uses.
+const Ecommerce = lazy(() => import('./pages/Ecommerce'));
+const Orders = lazy(() => import('./pages/Orders'));
+const Employees = lazy(() => import('./pages/Employees'));
+const Customers = lazy(() => import('./pages/Customers'));
+const Kanban = lazy(() => import('./pages/Kanban'));
+const Editor = lazy(() => import('./pages/Editor'));
+const Calendar = lazy(() => import('./pages/Calendar'));
+const ColorPicker = lazy(() => import('./pages/ColorPicker'));
+const Line = lazy(() => import('./pages/Charts/Line'));
+const Area = lazy(() => import('./pages/Charts/Area'));
+const Bar = lazy(() => import('./pages/Charts/Bar'));
+const Pie = lazy(() => import('./pages/Charts/Pie'));
+const Financial = lazy(() => import('./pages/Charts/Financial'));
+const ColorMapping = lazy(() => import('./pages/Charts/ColorMapping'));
+const Pyramid = lazy(() => import('./pages/Charts/Pyramid'));
+const Stacked = lazy(() => import('./pages/Charts/Stacked'));
+
+const PageFallback = () => <div className="mt-24 min-h-screen" aria-busy="true" />;
 
 const App = () => {
   const { activeMenu, currentColor, themeSettings, setThemeSettings } = useStateContext();
@@ -54,33 +75,35 @@ const App = () => {
             <div>
               {themeSettings && (<ThemeSettings />)}
 
-              <Routes>
-                {/* dashboard  */}
-                <Route path="/" element={(<Ecommerce />)} />
-                <Route path="/ecommerce" element={(<Ecommerce />)} />
+              <Suspense fallback={<PageFallback />}>
+                <Routes>
+                  {/* dashboard  */}
+                  <Route path="/" element={(<Ecommerce />)} />
+                  <Route path="/ecommerce" element={(<Ecommerce />)} />
 
-                {/* pages  */}
-                <Route path="/orders" element={<Orders />} />
-                <Route path="/employees" element={<Employees />} />
-                <Route path="/customers" element={<Customers />} />
+                  {/* pages  */}
+                  <Route path="/orders" element={<Orders />} />
+                  <Route path="/employees" element={<Employees />} />
+                  <Route path="/customers" element={<Customers />} />
 
-                {/* apps  */}
-                <Route path="/kanban" element={<Kanban />} />
-                <Route path="/editor" element={<Editor />} />
-                <Route path="/calendar" element={<Calendar />} />
-                <Route path="/color-picker" element={<ColorPicker />} />
+                  {/* apps  */}
+                  <Route path="/kanban" element={<Kanban />} />
+                  <Route path="/editor" element={<Editor />} />
+                  <Route path="/calendar" element={<Calendar />} />
+                  <Route path="/color-picker" element={<ColorPicker />} />
 
-                {/* charts  */}
-                <Route path="/line" element={<Line />} />
-                <Route path="/area" element={<Area />} />
-                <Route path="/bar" element={<Bar />} />
-                <Route path="/pie" element={<Pie />} />
-                <Route path="/financial" element={<Financial />} />
-                <Route path="/color-mapping" element={<ColorMapping />} />
-                <Route path="/pyramid" element={<Pyramid />} />
-                <Route path="/stacked" element={<Stacked />} />
+                  {/* charts  */}
+                  <Route path="/line" element={<Line />} />
+                  <Route path="/area" element={<Area />} />
+                  <Route path="/bar" element={<Bar />} />
+                  <Route path="/pie" element={<Pie />} />
+                  <Route path="/financial" element={<Financial />} />
+                  <Route path="/color-mapping" element={<ColorMapping />} />
+                  <Route path="/pyramid" element={<Pyramid />} />
+                  <Route path="/stacked" element={<Stacked />} />
 
-              </Routes>
+                </Routes>
+              </Suspense>
             </div>
             <Footer />
           </div>
