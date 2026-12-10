@@ -22,7 +22,7 @@ const NavButton = ({ title, customFunc, icon, color, dotColor, count }) => (
       className="relative text-xl rounded-full p-3 hover:bg-light-gray transition-all hover:scale-105 active:scale-95"
     >
       {count > 0 && (
-        <span className="absolute -top-1 -right-1 bg-red-500 text-white text-xs rounded-full h-5 w-5 flex items-center justify-center animate-pulse">
+        <span className="absolute -top-1 -right-1 bg-red-500 text-white text-xs rounded-full h-5 w-5 flex items-center justify-center">
           {count}
         </span>
       )}
@@ -42,10 +42,23 @@ const Navbar = () => {
   const cartItemsCount = 3; // Example count
 
   useEffect(() => {
-    const handleResize = () => setScreenSize(window.innerWidth);
+    // Only the 900px breakpoint matters to the layout. Updating context on
+    // every resize event re-rendered the whole app (and every chart) per pixel.
+    let frame = 0;
+    const update = () => {
+      frame = 0;
+      const width = window.innerWidth;
+      setScreenSize((prev) => (prev === undefined || (prev <= 900) !== (width <= 900) ? width : prev));
+    };
+    const handleResize = () => {
+      if (!frame) frame = window.requestAnimationFrame(update);
+    };
     window.addEventListener('resize', handleResize);
-    handleResize();
-    return () => window.removeEventListener('resize', handleResize);
+    update();
+    return () => {
+      window.removeEventListener('resize', handleResize);
+      if (frame) window.cancelAnimationFrame(frame);
+    };
   }, []);
 
   useEffect(() => {

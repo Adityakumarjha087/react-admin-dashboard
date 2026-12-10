@@ -13,14 +13,13 @@
 /* Base Styles */
 body {
   font-family: 'Inter', sans-serif;
-  transition: all 0.3s ease;
+  transition: background-color 0.3s ease, color 0.3s ease;
   scroll-behavior: smooth;
 }
 
 /* Sidebar - Modern Glass Morphism Effect */
 .sidebar {
   box-shadow: rgb(113 122 131 / 11%) 0px 7px 30px 0px;
-  backdrop-filter: blur(10px);
   background: rgba(255, 255, 255, 0.85) !important;
   transition: transform 0.4s cubic-bezier(0.16, 1, 0.3, 1);
 }
@@ -244,39 +243,20 @@ body {
   box-shadow: 0 0 0 1px #10b981, 0 6px 20px -8px rgba(16, 185, 129, 0.6);
 }
 
-/* Light theme: soft animated glow blobs behind glassy, lifted cards */
-html:not(.dark) body::before,
-html:not(.dark) body::after {
+/* Light theme: soft green glows behind glassy, lifted cards.
+   Painted once as plain gradients on a single fixed layer: the old version
+   animated two 46vmax elements under filter: blur(70px), which forced a
+   full-screen blur on every frame and was the main source of jank. */
+html:not(.dark) body::before {
   content: '';
   position: fixed;
+  inset: 0;
   z-index: 0;
-  width: 46vmax;
-  height: 46vmax;
-  border-radius: 50%;
-  filter: blur(70px);
-  opacity: 0.55;
   pointer-events: none;
-  animation: blob-drift 22s ease-in-out infinite alternate;
-}
-
-html:not(.dark) body::before {
-  top: -12vmax;
-  left: -10vmax;
-  background: radial-gradient(circle at 30% 30%, #86efac, #dcfce7 60%, transparent 70%);
-}
-
-html:not(.dark) body::after {
-  right: -14vmax;
-  bottom: -16vmax;
-  background: radial-gradient(circle at 60% 60%, #4ade80, #bbf7d0 55%, transparent 70%);
-  animation-duration: 28s;
-  animation-direction: alternate-reverse;
-}
-
-@keyframes blob-drift {
-  0% { transform: translate3d(0, 0, 0) scale(1); }
-  50% { transform: translate3d(6vmax, 4vmax, 0) scale(1.1); }
-  100% { transform: translate3d(-3vmax, 7vmax, 0) scale(0.95); }
+  opacity: 0.55;
+  background:
+    radial-gradient(circle 30vmax at 6vmax 4vmax, #86efac 0%, rgba(220, 252, 231, 0.85) 45%, rgba(220, 252, 231, 0) 100%),
+    radial-gradient(circle 32vmax at calc(100% - 4vmax) calc(100% - 2vmax), #4ade80 0%, rgba(187, 247, 208, 0.85) 42%, rgba(187, 247, 208, 0) 100%);
 }
 
 html:not(.dark) .bg-main-bg {
@@ -284,9 +264,7 @@ html:not(.dark) .bg-main-bg {
 }
 
 html:not(.dark) .app-navbar {
-  background: rgba(255, 255, 255, 0.72);
-  backdrop-filter: blur(14px);
-  -webkit-backdrop-filter: blur(14px);
+  background: rgba(255, 255, 255, 0.9);
   border-bottom: 1px solid var(--border);
 }
 
@@ -307,15 +285,14 @@ html:not(.dark) .text-slate-900 {
 html:not(.dark) .rounded-2xl.bg-white,
 html:not(.dark) .rounded-xl.bg-white,
 html:not(.dark) .rounded-3xl.bg-white {
-  background-color: rgba(255, 255, 255, 0.68);
-  backdrop-filter: blur(12px);
-  -webkit-backdrop-filter: blur(12px);
+  /* No backdrop-filter: the only thing behind the cards is the static
+     gradient, so a per-card blur cost a lot of GPU time for no visible gain. */
+  background-color: rgba(255, 255, 255, 0.72);
   border: 1px solid var(--border);
   box-shadow:
     0 1px 2px rgba(5, 46, 22, 0.06),
     0 8px 20px -8px rgba(22, 163, 74, 0.25),
     0 24px 48px -24px rgba(5, 46, 22, 0.25);
-  transform: perspective(1000px) rotateX(0) rotateY(0) translateZ(0);
   transition: transform 0.35s cubic-bezier(0.16, 1, 0.3, 1), box-shadow 0.35s ease;
 }
 
@@ -336,11 +313,22 @@ html:not(.dark) .rounded-3xl.bg-white:hover {
 }
 
 @media (prefers-reduced-motion: reduce) {
+  html:focus-within,
+  body {
+    scroll-behavior: auto;
+  }
+
   *,
   *::before,
   *::after {
     animation: none !important;
     transition: none !important;
+  }
+
+  .product-card:hover,
+  .primary-btn:hover,
+  .theme-toggle:hover {
+    transform: none;
   }
 
   html:not(.dark) .rounded-2xl.bg-white:hover,
